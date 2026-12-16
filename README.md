@@ -5,7 +5,7 @@
 ![Ubuntu](https://img.shields.io/badge/Ubuntu-22.04-E95420)
 ![Unit Tests](https://img.shields.io/badge/Unit_Tests-10%2F10_Passed-success)
 ![Integration Tests](https://img.shields.io/badge/Integration_Checks-5%2F5_Passed-success)
-[▶ Project Demonstration](docs/videos/ROS2_Dual_Thruster.mp4)
+[▶ Project Demonstration](https://dreamer-26.github.io/ros2-thruster-simulator/)
 &nbsp; | &nbsp;
 [Simulation Results](#12-simulation-results-and-visualization)
 &nbsp; | &nbsp;
@@ -461,7 +461,7 @@ of the ROS 2 dual-thruster motor simulator.
 - ROS 2 node communication
 - Automated testing and validation
 
-### [▶ View or download the demonstration video](docs/videos/ROS2_Dual_Thruster.mp4)
+### [▶ View or download the demonstration video](https://dreamer-26.github.io/ros2-thruster-simulator/)
 
 **Duration:** 1 minute 59 seconds
 
