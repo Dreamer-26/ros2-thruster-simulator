@@ -5,7 +5,15 @@
 ![Ubuntu](https://img.shields.io/badge/Ubuntu-22.04-E95420)
 ![Unit Tests](https://img.shields.io/badge/Unit_Tests-10%2F10_Passed-success)
 ![Integration Tests](https://img.shields.io/badge/Integration_Checks-5%2F5_Passed-success)
+[▶ Project Demonstration](docs/videos/ROS2_Dual_Thruster.mp4)
+&nbsp; | &nbsp;
+[Simulation Results](#12-simulation-results-and-visualization)
+&nbsp; | &nbsp;
+[System Architecture](#3-system-architecture)
+&nbsp; | &nbsp;
+[Installation](#9-installation-and-execution)
 
+---
 A ROS 2 based motor control firmware simulator developed for
 underwater robotics applications. The system receives velocity
 commands, calculates individual thruster RPM, simulates motor
@@ -198,6 +206,15 @@ ros2 run motor_sim controller --ros-args \
 
 ```text
 motor_sim/
+├── docs/
+│   ├── images/
+│   │   ├── motor_rpm_telemetry.png
+│   │   ├── command_timeout1.png
+│   │   ├── command_timeout2.png
+│   │   ├── ros2_node_graph.png
+│   │   └── integration_tests.png
+│   └── videos/
+│       └── ROS2_Dual_Thruster.mp4
 ├── motor_sim/
 │   ├── __init__.py
 │   ├── controller.py
@@ -378,6 +395,80 @@ The publication frequency can be monitored using:
 ros2 topic hz /left_rpm
 ```
 
-## 12. Author
+## 12. Simulation results and visualization
+
+### 12.1 Dual thruster RPM telemetry
+
+The following graph demonstrates the motor response under
+forward motion, differential turning, reverse operation,
+RPM limiting and controlled deceleration.
+
+![Dual Thruster RPM Telemetry](docs/images/motor_rpm_telemetry.png)
+
+*Figure 1. Real-time motor RPM response under multiple velocity commands.*
+
+### 12.2 Command timeout and automatic stopping
+
+A command timeout mechanism automatically initiates motor
+deceleration when no velocity commands are received for
+one second.
+
+#### Overall response
+
+![Overall Command Timeout](docs/images/command_timeout1.png)
+
+*Figure 2. Overall motor response following communication interruption.*
+
+#### Detailed response
+
+![Detailed Command Timeout](docs/images/command_timeout2.png)
+
+*Figure 3. Detailed acceleration, steady-state operation and automatic
+deceleration of both thrusters.*
+
+The left and right thrusters reach 300 RPM and 700 RPM
+respectively. Following the timeout, both motors gradually
+decelerate to zero RPM.
+
+### 12.3 ROS 2 communication architecture
+
+The ROS 2 computation graph illustrates communication between
+the keyboard teleoperation node, motor controller and
+real-time telemetry visualization node.
+
+![ROS 2 Node Graph](docs/images/ros2_node_graph.png)
+
+*Figure 4. Live ROS 2 node and topic communication architecture.*
+
+### 12.4 Automated testing results
+
+The simulator was validated using independent unit tests
+and live ROS 2 integration checks.
+
+![Testing Results](docs/images/integration_tests.png)
+
+*Figure 5. Successful execution of 10 unit tests and 5 live integration checks.*
+
+## 13. Project demonstration
+
+The screen recording demonstrates the working implementation
+of the ROS 2 dual-thruster motor simulator.
+
+- Motor controller initialization
+- Keyboard-based teleoperation
+- Real-time RPM telemetry
+- Differential thruster operation
+- ROS 2 node communication
+- Automated testing and validation
+
+### [▶ View or download the demonstration video](docs/videos/ROS2_Dual_Thruster.mp4)
+
+**Duration:** 1 minute 59 seconds
+
+*The original screen recording has been accelerated for presentation.*
+
+## 14. Author
 
 **Shivayogi Urolagin**
+
+GitHub: [Dreamer-26](https://github.com/Dreamer-26)
